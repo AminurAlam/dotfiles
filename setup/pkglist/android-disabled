@@ -43,6 +43,7 @@ com.aura.oobe.samsung
 com.facebook.appmanager
 com.facebook.services
 com.facebook.system
+com.google.ambient.streaming
 com.google.android.adservices.api
 com.google.android.apps.accessibility.voiceaccess
 com.google.android.apps.bard
@@ -64,7 +65,6 @@ com.google.android.googlequicksearchbox
 com.google.android.health.connect.backuprestore
 com.google.android.healthconnect.controller
 com.google.android.ondevicepersonalization.services
-com.google.android.onetimeinitializer
 com.google.android.overlay.gmsconfig.asi
 com.google.android.overlay.gmsconfig.common
 com.google.android.overlay.gmsconfig.geotz
@@ -82,7 +82,6 @@ com.google.android.printservice.recommendation
 com.google.android.projection.gearhead
 com.google.android.rkpdapp
 com.google.android.safetycenter.resources
-com.google.android.server.deviceconfig.resources
 com.google.android.setupwizard
 com.google.android.syncadapters.calendar
 com.google.android.tts
@@ -101,7 +100,6 @@ com.monotype.android.font.foundation
 com.monotype.android.font.roboto
 com.monotype.android.font.samsungone
 com.mygalaxy
-com.opera.max.oem
 com.osp.app.signin
 com.samsung.aasaservice
 com.samsung.advp.imssettings
@@ -217,7 +215,6 @@ com.samsung.android.visual.cloudcore
 com.samsung.android.vtcamerasettings
 com.samsung.android.wallpaper.res
 com.samsung.android.widget.pictureframe
-com.samsung.android.wifi.ai
 com.samsung.android.wifi.p2paware.resources
 com.samsung.app.newtrim
 com.samsung.attribution
@@ -263,13 +260,11 @@ com.sec.android.diagmonagent
 com.sec.android.easyMover
 com.sec.android.easyMover.Agent
 com.sec.android.easyonehand
-com.sec.android.emergencylauncher
 com.sec.android.gallery3d
 com.sec.android.iaft
 com.sec.android.mimage.photoretouching
 com.sec.android.provider.badge
 com.sec.android.RilServiceModeApp
-com.sec.android.smartfpsadjuster
 com.sec.android.widgetapp.easymodecontactswidget
 com.sec.app.RilErrorNotifier
 com.sec.automation

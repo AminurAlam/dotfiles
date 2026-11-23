@@ -4,7 +4,7 @@ local plugin_rules = {
     { group = 'mime', url = 'local://*', run = 'mime-ext.local', prio = 'high' },
     { group = 'mime', url = 'remote://*', run = 'mime-ext.remote', prio = 'high' },
     { group = 'mime', url = 'trash://*', run = 'mime.trash', prio = 'high' },
-    { group = 'mime', url = '*.{!qB,part}', run = 'noop', prio = 'high' },
+    { group = 'mime', url = '*.{!qB,part,partial}', run = 'noop', prio = 'high' },
     { group = 'mime', url = '/mnt/rclone/**', run = 'noop', prio = 'high' },
     { group = 'git', url = '*', run = 'git' },
     { group = 'git', url = '*/', run = 'git' },
@@ -19,7 +19,7 @@ local plugin_rules = {
     { url = '*', run = 'spot' },
   },
   previewers = {
-    { url = '*.{!qB,part}', run = 'noop' },
+    { url = '*.{!qB,part,partial}', run = 'noop' },
     { url = '/mnt/rclone/**', run = 'noop' },
     -- default
     { mime = 'folder/*', run = 'folder' },
@@ -47,7 +47,7 @@ local plugin_rules = {
     { url = '*', run = 'file' },
   },
   preloaders = {
-    { url = '*.{!qB,part}', run = 'noop' },
+    { url = '*.{!qB,part,partial}', run = 'noop' },
     { url = '/mnt/rclone/**', run = 'noop' },
     -- default
     { mime = 'image/{avif,hei?,jxl}', run = 'magick' },

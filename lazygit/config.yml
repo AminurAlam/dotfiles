@@ -484,12 +484,7 @@ customCommands:
     command: "git commit --amend --no-edit"
     description: "Ammend last commit"
     output: terminal
-  # - key: x # TODO: select and move down
-  #   context: files
-  #   command: "git commit --amend --no-edit"
-  #   description: "Ammend last commit"
-  #   output: terminal
-  - key: P # TODO: ask remote name
+  - key: P
     context: global
     command: "git remote --verbose | rg -v ^upstream | kt \\t 1 | uniq | xargs -I% -- git push --force-with-lease %"
     description: "push a branch"

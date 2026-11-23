@@ -1,7 +1,7 @@
 function out -d "compile and run some code"
     switch (path resolve "$argv[1]")
         case "*.c" "*.cpp"
-            cc -lm -lGL -lGLU -lglut -oout -Wno-all $argv[1]
+            cc -lm -oout -Wno-all $argv[1]
             and ./out
             rm -f out
         case "*.rs"

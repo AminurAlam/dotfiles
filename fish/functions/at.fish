@@ -38,7 +38,7 @@ function at -d "torrent download helper"
             | jq -rf ~/repos/dotfiles/scripts/torrent.jq || break
         # TODO: different buttons do different things
         # d: debug
-        # p: pause
+        # p/space: pause
         # s: reselect files
         # a: add files
         timeout 1 fish -c fish_key_reader 2>/dev/null | rg -q "bind q 'do something'"

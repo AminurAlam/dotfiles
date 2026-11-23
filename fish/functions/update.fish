@@ -20,7 +20,7 @@ function update -d "system update with just one command"
 
         echo pulling changes...
         begin
-            git -C ~/repos/kanata/ pull origin &>/dev/null &
+            git -C ~/repos/kanata/ pull origin --rebase &>/dev/null &
             git -C ~/repos/helix-fork/ fetch upstream &>/dev/null &
             git -C ~/repos/yazi-fork/ fetch upstream &>/dev/null &
             wait git
@@ -33,14 +33,14 @@ function update -d "system update with just one command"
         end
 
         if pushd ~/repos/helix-fork/ 2>/dev/null
-            git rebase upstream/master
+            git rebase upstream/master --autostash
             git log --pretty=nice -n (git rev-list --count $helix_prev_commit..upstream/HEAD)
             popd
             printf "\033[0m"
         end
 
         if pushd ~/repos/yazi-fork/ 2>/dev/null
-            git rebase upstream/main
+            git rebase upstream/main --autostash
             git log --pretty=nice -n (git rev-list --count $yazi_prev_commit..upstream/HEAD)
             popd
             printf "\033[0m"

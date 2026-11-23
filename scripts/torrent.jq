@@ -23,7 +23,7 @@ def fs_percent(comp; total; all):
     if (comp == total) then
         pad((total | fs) + " \u001b[38;5;2m100%\u001b[0m"; 23)
     else
-            pad(if all then total else comp end | fs; 6)
+            pad(if all then total else comp end | fs; 5)
             + " "
             + pad(100 * (comp | tonumber) / (total | tonumber) | round | tostring; 3)
             + "%"
