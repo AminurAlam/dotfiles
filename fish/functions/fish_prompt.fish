@@ -16,7 +16,7 @@ function fish_prompt -d 'commandline prompt'
     end
 
     set -l pwd
-    switch (commandline)
+    switch (commandline -t)
         case ..
             set pwd (set_color $fish_color_cwd)  (prompt_pwd (path resolve ..))
         case ...

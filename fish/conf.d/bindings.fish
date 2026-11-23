@@ -46,8 +46,8 @@ or set --local mode insert default
 
 bind --mode $mode[-1] --erase \177 \b \t
 
-bind --mode $mode[1] \177 '_autopair_backspace; commandline -f repaint' # macOS ⌫
-bind --mode $mode[1] \b '_autopair_backspace; commandline -f repaint'
+bind --mode $mode[1] \177 '_autopair_backspace; commandline -t | string match -q -- .\* && commandline -f repaint' # macOS ⌫
+bind --mode $mode[1] \b '_autopair_backspace; commandline -t | string match -q -- .\* && commandline -f repaint'
 bind --mode $mode[1] \t _autopair_tab
 
 printf "%s\n" $autopair_pairs | while read --local left right --delimiter ""
