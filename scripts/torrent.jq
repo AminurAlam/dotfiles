@@ -43,8 +43,28 @@ def eta(comp; total; speed):
     end
 ;
 
+def active_icon(status):
+    if status == "active" then
+        ""
+    elif status == "paused" then
+        " \u001b[38;5;1m󰏤\u001b[0m "
+    else
+        "["+status+"] "
+    end
+;
+
+def fmt_path(path; dirlen):
+    if (path | match("S\\d+E\\d+(v\\d+)?")) then
+        "\u001b[0m " + (path | match("S\\d+E\\d+(v\\d+)?") | .string)
+    # elif (path | match(" v\\d+ ")) then
+    #     "\u001b[0m " + (path | match(" v\\d+ ") | .string)
+    else
+        "\u001b[0m " + path[dirlen+1:$width-12]
+    end
+;
+
 .result |
-("[" + .status + "] " + (.dir | gsub("^/home/fisher"; "~")) + "/" + .bittorrent.info.name),
+(active_icon( .status) + (.dir | gsub("^/home/fisher"; "~")) + "/" + .bittorrent.info.name),
 ("DL: "
     + pad(.downloadSpeed | fs; 5) + "B/s "
     + fs_percent(.completedLength; .totalLength; true) + " "
@@ -52,18 +72,18 @@ def eta(comp; total; speed):
 ("UP: "
     + pad(.uploadSpeed | fs; 5) + "B/s "
     + pad(.uploadLength | fs; 5) + " "),
-(.dir | length) as $dlen | "=" * 80,
+(.dir | length) as $dirlen | "=" * 80,
 (
     .files[]
     | select(.selected == "true")
     | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;4m" + pad(.index; 2) + "\u001b[0m " + .path[$dlen+1:$dlen+92]
+    + " \u001b[38;5;4m" + pad(.index; 2) + fmt_path(.path; $dirlen)
 ),
 (
     .files[]
     | select(.selected == "false")
     | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;1m" + pad(.index; 2) + "\u001b[0m " + .path[$dlen+1:$dlen+92]
+    + " \u001b[38;5;1m" + pad(.index; 2) + fmt_path(.path; $dirlen)
 ),
 (if .errorMessage then .errorMessage else "" end),
-"press `q` to exit"
+"q: quit | space: pause/resume"
