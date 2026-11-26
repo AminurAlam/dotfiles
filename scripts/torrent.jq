@@ -54,10 +54,10 @@ def active_icon(status):
 ;
 
 def fmt_path(path; dirlen):
-    if (path | match("S\\d+E\\d+(v\\d+)?")) then
+    if (path | [match("S\\d+E\\d+(v\\d+)?")] | any) then
         "\u001b[0m " + (path | match("S\\d+E\\d+(v\\d+)?") | .string)
-    # elif (path | match(" v\\d+ ")) then
-    #     "\u001b[0m " + (path | match(" v\\d+ ") | .string)
+    elif (path | [match(" v\\d+ ")] | any) then
+        "\u001b[0m " + (path | match(" v\\d+ ") | .string)
     else
         "\u001b[0m " + path[dirlen+1:$width-12]
     end
@@ -72,7 +72,7 @@ def fmt_path(path; dirlen):
 ("UP: "
     + pad(.uploadSpeed | fs; 5) + "B/s "
     + pad(.uploadLength | fs; 5) + " "),
-(.dir | length) as $dirlen | "=" * 80,
+(.dir | length) as $dirlen | "=" * $width,
 (
     .files[]
     | select(.selected == "true")
