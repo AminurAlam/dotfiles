@@ -27,6 +27,9 @@ https://pudding.cool/rss.xml
 # https://www.eff.org/rss/updates.xml "eff.org"
 
 https://archlinux.org/feeds/news/
+https://blog.nightly.mozilla.org/feed "browser: firefox nightly"
+https://ladybird.org/posts.rss        "browser: ladybird"
+https://servo.org/blog/feed.xml       "browser: servo"
 https://dolphin-emu.org/blog/feeds/  "emu: Dolphin Emulator"
 https://melonds.kuribo64.net/rss.php "emu: melonDS"
 https://f-droid.org/feed.xml                "fdroid: F-Droid"
@@ -34,11 +37,8 @@ https://android.izzysoft.de/rss/en/articles "fdroid: izzysoft"
 https://fishshell.com/blog/feed.xml
 https://blog.rust-lang.org/feed.xml
 https://github.com/keiyoushi/extensions-source/commits/main/src/en/hentainexus.atom "keiyoushi: HentaiNexus commits"
-https://ladybird.org/posts.rss
 https://blog.metabrainz.org/feed/
-https://blog.nightly.mozilla.org/feed "mozilla: firefox nightly"
-https://blog.thunderbird.net/feed/    "mozilla: thunderbird" < item-limit 20
-https://servo.org/blog/feed.xml
+https://blog.thunderbird.net/feed/    "thunderbird" < item-limit 20
 https://github.com/sxyazi/yazi/commits/main/CHANGELOG.md.atom "yazi: changelog"
 # https://echasnovski.com/blog.xml
 # https://nvim-mini.org/blog/index.xml
@@ -113,12 +113,14 @@ https://xn--gckvb8fzb.com/index.xml
 https://matklad.github.io/feed.xml
 https://maurycyz.com/index.xml
 https://mitchellh.com/feed.xml
+https://herecomesthemoon.net/posts/index.xml
 https://oppi.li/posts/index.rss
 https://oppi.li/weeklies/index.rss
 https://ploum.net/atom_en.xml
 https://pluralistic.net/feed/ "Pluralistic (Cory Doctorow)"
 https://quietism.art/blog.xml "Polyamorous Computers (ivelieu)"
 https://rachelbythebay.com/w/atom.xml "rachel by the bay"
+https://rnotte.art/feed/
 https://roboleary.net/feed.xml "Rob O'Leary"
 https://www.rubenerd.au/feed/
 https://schneier.com/feed/atom < item-rule "title NOT LIKE 'Friday Squid Blogging: %'"
@@ -154,14 +156,12 @@ https://hacktivis.me/feed.atom
 https://havn.blog/categories/english/feed.xml "Havn"
 https://riki.house/feed/all.atom
 https://fromjason.xyz/p/notebook/feed/feed.xml
-https://herecomesthemoon.net/posts/index.xml
 https://ingrids.space/index.xml
 https://lambdaland.org/index.xml
 https://lorendb.dev/index.xml
 https://ludic.mataroa.blog/rss
 https://blog.matthewbrunelle.com/rss
 https://micahkepe.com/blog/atom.xml
-https://rnotte.art/feed/
 https://sethmlarson.dev/feed
 https://www.0xsid.com/blog/rss.xml
 https://susam.net/feed.xml
