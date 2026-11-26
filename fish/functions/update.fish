@@ -15,14 +15,14 @@ function update -d "system update with just one command"
         end
     else
         set kanata_prev_commit (git -C ~/repos/kanata/ rev-parse HEAD)
+        set yazi_prev_commit (git -C ~/repos/yazi/ rev-parse HEAD)
         set helix_prev_commit (git -C ~/repos/helix-fork/ rev-parse upstream/HEAD)
-        set yazi_prev_commit (git -C ~/repos/yazi-fork/ rev-parse upstream/HEAD)
 
         echo pulling changes...
         begin
             git -C ~/repos/kanata/ pull origin --rebase &>/dev/null &
+            git -C ~/repos/yazi/ pull origin --rebase &>/dev/null &
             git -C ~/repos/helix-fork/ fetch upstream &>/dev/null &
-            git -C ~/repos/yazi-fork/ fetch upstream &>/dev/null &
             wait git
         end
 
@@ -32,16 +32,15 @@ function update -d "system update with just one command"
             printf "\033[0m"
         end
 
-        if pushd ~/repos/helix-fork/ 2>/dev/null
-            git rebase upstream/master --autostash
-            git log --pretty=nice -n (git rev-list --count $helix_prev_commit..upstream/HEAD)
+        if pushd ~/repos/yazi/ 2>/dev/null
+            git log --pretty=nice -n (git rev-list --count $yazi_prev_commit..)
             popd
             printf "\033[0m"
         end
 
-        if pushd ~/repos/yazi-fork/ 2>/dev/null
-            git rebase upstream/main --autostash
-            git log --pretty=nice -n (git rev-list --count $yazi_prev_commit..upstream/HEAD)
+        if pushd ~/repos/helix-fork/ 2>/dev/null
+            git rebase upstream/master --autostash
+            git log --pretty=nice -n (git rev-list --count $helix_prev_commit..upstream/HEAD)
             popd
             printf "\033[0m"
         end
@@ -92,7 +91,7 @@ function update -d "system update with just one command"
     : ===================================== YAZI =====================================
     string pad -Cc= -w$COLUMNS " YAZI "
 
-    if pushd ~/repos/yazi-fork/ 2>/dev/null
+    if pushd ~/repos/yazi/ 2>/dev/null
         env YAZI_GEN_COMPLETIONS=1 cargo install --locked --path yazi-fm/
         cp yazi-boot/completions/yazi.fish ~/.config/fish/completions/yazi.fish
 
@@ -117,7 +116,7 @@ function update -d "system update with just one command"
     : =================================== MANPAGES ===================================
     string pad -Cc= -w$COLUMNS " MANPAGES "
 
-    MANPATH=(man -w) makewhatis -D 2>| pv -ls(man -k . | count) >/dev/null
+    MANPATH=(man -w) sudo makewhatis -D 2>| pv -ls(man -k . | count) >/dev/null
     MANPATH=(man -w) fish_update_completions
 
     : ===================================== BIOME ====================================
