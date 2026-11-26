@@ -49,7 +49,7 @@ open = [{ run = "xdg-open %s1", orphan = true, desc = "󰏌 Open", for = "linux"
 play = [{ run = "mpv --force-window %s", orphan = true, desc = " mpv", for = "linux" }]
 png2jpg = [{ run = "magick %s1 JPG:%s1.jpg", desc = "󰧸 png -> jpg", for = "linux" }]
 swayimg = [{ run = "swayimg %s ./", block = false, orphan = true, desc = " swayimg", for = "linux" }]
-torrent = [{ run = ''' foot -- fish -c "at %s" ''', block = false, orphan = true, desc = " aria2c torrent" }]
+torrent = [{ run = 'foot -e fish -C "at %s"', block = false, orphan = true, desc = " aria2c torrent" }]
 typst = [{ run = "typst c -i %s1" }]
 zathura = [{ run = "zathura %s", block = false, orphan = true, desc = " zathura", for = "linux" }]
 # groups
