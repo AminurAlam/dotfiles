@@ -3,6 +3,7 @@
 window-rule { // popup => focus
     match title="^file_chooser$"
     match title="ChiPass - Browser Access Request"
+    match title=".+ [Ii]mage — Krita"
 
     open-focused true
 }
@@ -25,8 +26,9 @@ window-rule { // => fullscreen
 }
 
 window-rule { // => floating
-    match app-id="^foot$" title="^float$"
+    match app-id="foot" title="float"
     match title="ChiPass - Browser Access Request"
+    match title=".+ [Ii]mage — Krita"
 
     open-floating true
 }
