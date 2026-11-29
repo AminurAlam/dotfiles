@@ -1,6 +1,7 @@
 # htps://github.com/helix-editor/helix/wiki/Language-Server-Configurations
 
 language = [
+  { name = "c", auto-format = true, formatter = { command = "clang-format" } },
   { name = "fish", auto-format = true },
   { name = "handlebars", scope = "source.handlebars", file-types = ["handlebars"] },
   { name = "kanata", scope = "source.kanata", file-types = ["kbd"], comment-tokens = [";;"] },

@@ -3,16 +3,11 @@
 # TODO: m. repeats last matching thing you did
 # TODO: steal chars: https://github.com/Axlefublr/helix#steal_char_above-steal_char_below
 # TODO: extend selction to sib: https://github.com/Axlefublr/helix#extend_prevnext_sibling
-# TODO: extend to next sibling: https://github.com/Axlefublr/helix#extend_prevnext_sibling
 # TODO: surround with tag name: https://github.com/Axlefublr/helix#surround_add_tag
-# TODO: retain column (kt?!??): https://github.com/Axlefublr/helix#retain_column
 # TODO: pipe entire file if sel.len() == 1
 # TODO: ignore single char d/c
-# TODO: change completion kind
 # TODO: shebang like vim: ft=*
-# TODO: fix completion dropping selected stuff
 # TODO: user snippets
-# TODO: g<C-a> like binding
 
 theme = "custom"
 editor.whitespace = { render = { tab = "all", newline = "all" } }
@@ -37,7 +32,7 @@ editor.whitespace = { render = { tab = "all", newline = "all" } }
 "C-r" = ":config-reload"
 "C-v" = "copy_selection_on_next_line"
 "C-ret" = "@miW"
-"esc" = ["collapse_selection", "keep_primary_selection"]
+# "esc" = ["collapse_selection", "keep_primary_selection"]
 "ret" = "@miw*"
 "S-ret" = "@miW"
 # main
@@ -59,6 +54,7 @@ Y = ["collapse_selection", "extend_to_line_end", "yank", "flip_selections"]
 g.h = "extend_to_line_start"
 g.l = "extend_to_line_end"
 g.x = "goto_file"
+g."C-a" = '@"#<C-a>'
 q = [":noop %sh{hx-state save '%{file_path_absolute}' %{cursor_line} %{cursor_column}}", ":quit"]
 r = "redo"
 x = "select_line_below"
@@ -97,12 +93,11 @@ x = "@<C-s>glT[;cx<esc><C-o>"
 [keys.normal.space]
 F = "file_picker_in_current_buffer_directory"
 # TODO: use a bacon job for typst instead
-e = [":w", ":sh out %{file_path_absolute}"]
+e = [":w", ":sh out %{file_path_absolute} &>/dev/null"]
 g = "global_search"
 h = "command_palette"
 w = ":w"
 
-### INSERT
 [keys.insert]
 "C-c" = ":buffer-close"
 "C-n" = "completion"
@@ -110,38 +105,3 @@ w = ":w"
 "C-k" = ":buffer-previous"
 "C-left" = "move_prev_word_start"
 "C-right" = "move_next_word_start"
-
-### SELECT
-[keys.select]
-# symbol
-"$" = "extend_to_line_end"
-"+" = "increment"
-"-" = "decrement"
-"[".h = "goto_prev_change"
-"]".h = "goto_next_change"
-"^" = "extend_to_first_nonwhitespace"
-"{" = "goto_prev_paragraph"
-"}" = "goto_next_paragraph"
-# main
-0 = "extend_to_line_start"
-G = "extend_to_file_end"
-M = "match_brackets"
-U = ":reset-diff-change"
-X = "select_line_above"
-g.x = "goto_file"
-o = "flip_selections"
-x = "select_line_below"
-
-[keys.select.m]
-m = "@mim"
-M = "@mam"
-c = "surround_replace"
-'"' = '@mi"'
-"'" = "@mi'"
-"`" = "@mi`"
-"[" = "@mi["
-"]" = "@mi]"
-"(" = "@mi("
-")" = "@mi)"
-"{" = "@mi{"
-"}" = "@mi}"
