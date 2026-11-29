@@ -25,15 +25,10 @@ function at -d "torrent download helper"
     # aria2c --check-integrity --select-file $files $argv[1]
 
     set port (random 20000 60000)
-    aria2c --enable-rpc --rpc-save-upload-metadata=false --dir . --rpc-listen-port $port &>/dev/null &
-    set pid (jobs -lp | rg '\d+')
+    aria2c --enable-rpc --rpc-save-upload-metadata=false --dir . --check-integrity \
+        --rpc-listen-port $port --select-file $files -- $argv[1] &>/dev/null &
     sleep 0.5
-
-    set gid (rpc $port addTorrent \
-            \"(base64 -w0 $argv[1])\" \
-            "[]" \
-            '{"select-file":"'$files'","check-integrity":"true"}' \
-            | jq .result)
+    set gid (call_aria_rpc $port tellActive | jq .result[0].gid)
 
     [ "$gid" = null ] && return 3
     [ -z "$gid" ] && return 3

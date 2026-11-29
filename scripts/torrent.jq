@@ -53,13 +53,16 @@ def active_icon(status):
     end
 ;
 
-def fmt_path(path; dirlen):
+def fmt_path(path):
+    "\u001b[0m " +
     if (path | [match("S\\d+E\\d+(v\\d+)?")] | any) then
-        "\u001b[0m " + (path | match("S\\d+E\\d+(v\\d+)?") | .string)
+        (path | match("S\\d+E\\d+(v\\d+)?") | .string)
     elif (path | [match(" v\\d+ ")] | any) then
-        "\u001b[0m " + (path | match(" v\\d+ ") | .string)
+        (path / "/" | .[-1] | gsub("(?<x>v\\d+) .*"; "\(.x)"))
+    elif (path | length) > $width then
+        (path / "/" | .[-1])[:$width-14]
     else
-        "\u001b[0m " + path[dirlen+1:$width-12]
+        path[:$width-14]
     end
 ;
 
@@ -72,18 +75,18 @@ def fmt_path(path; dirlen):
 ("UP: "
     + pad(.uploadSpeed | fs; 5) + "B/s "
     + pad(.uploadLength | fs; 5) + " "),
-(.dir | length) as $dirlen | "=" * $width,
+"=" * $width,
 (
     .files[]
     | select(.selected == "true")
     | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;4m" + pad(.index; 2) + fmt_path(.path; $dirlen)
+    + " \u001b[38;5;4m" + pad(.index; 2) + fmt_path(.path)
 ),
 (
     .files[]
     | select(.selected == "false")
     | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;1m" + pad(.index; 2) + fmt_path(.path; $dirlen)
+    + " \u001b[38;5;1m" + pad(.index; 2) + fmt_path(.path)
 ),
 (if .errorMessage then .errorMessage else "" end),
 "q: quit | space: pause/resume"
