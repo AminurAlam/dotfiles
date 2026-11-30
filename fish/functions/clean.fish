@@ -8,7 +8,7 @@ function clean -d "cleanup storage space"
     string pad -C -c= -w$COLUMNS " TEMP FILES "
     set files \
         (fd -H -tf -d1 '_history$' "$HOME/") \
-        (fd -H -tf -d3 'log$'     "$XDG_STATE_HOME/" "$XDG_CACHE_HOME/") \
+        (fd -H -tf -d3 'log$'     "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME") \
         (fd -H -tf -d1 -epng .    "$HOME/downloads/" 2>/dev/null) \
         (path filter -d -- \
             /sdcard/Android/media/com.whatsapp/WhatsApp/{.StickerThumbs,.Shared,Media/{WhatsApp Stickers,.udDHFY8K4Eqg,.Links}}/ \
