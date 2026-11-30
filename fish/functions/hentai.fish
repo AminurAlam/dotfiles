@@ -3,7 +3,7 @@ function hentai -d "for managing literature"
 
     # TODO: join artists from multiple files
     function getartist # .../file.cbz -> artist?
-        unzip -p $argv[1] ComicInfo.xml | rg --only-matching --replace '$2' '<(Penciller|Writer)>(.*)</(Penciller|Writer)>' || termux-clipboard-get
+        unzip -p $argv[1] ComicInfo.xml | rg --only-matching --replace '$2' '<(Penciller|Writer)>(.*)</(Penciller|Writer)>' | uniq || termux-clipboard-get
     end
 
     function gettarget # "@artist - chapter" -> ".../#lewd/@artist - chapter" | ".../@artist/chapter"
@@ -75,7 +75,7 @@ function hentai -d "for managing literature"
 
         set nfile (mktemp -t hentai.XXXXXXXX)
         echo -- "$name" >$nfile
-        nvim $nfile
+        $EDITOR $nfile
         set name (cat $nfile).cbz
         set target (gettarget $name)
     end
@@ -100,7 +100,7 @@ function hentai -d "for managing literature"
     if [ "$existatus" = 0 ]
         set nfile (mktemp -t hentai.XXXXXXXX)
         echo -- (string replace -r -- ' 1-\d+.cbz$' " 1-$count.cbz" "$target") >$nfile
-        nvim $nfile
+        $EDITOR $nfile
         set newname (cat $nfile)
         [ "$target" != "$newname" ]
         and mv -iv "$target" "$newname"
