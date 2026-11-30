@@ -13,6 +13,8 @@ binds {
     Mod+F repeat=false { spawn "ctl" "toggle_width"; }
     Mod+Shift+F repeat=false { fullscreen-window; }
 
+    Mod+Z repeat=false { spawn "footclient" "-e" "fish" "-C" "mux"; }
+
     // TURNING OFF
     Mod+M repeat=false { quit; }
     Mod+N repeat=false { spawn "ctl" "dim"; }
