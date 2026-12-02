@@ -93,7 +93,7 @@ x = "@<C-s>glT[;cx<esc><C-o>"
 [keys.normal.space]
 F = "file_picker_in_current_buffer_directory"
 # TODO: use a bacon job for typst instead
-e = [":w", ":sh out %{file_path_absolute} &>/dev/null"]
+e = [":w", ":sh out %{file_path_absolute}"]
 g = "global_search"
 h = "command_palette"
 w = ":w"
