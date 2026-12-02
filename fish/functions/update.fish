@@ -15,25 +15,17 @@ function update -d "system update with just one command"
         end
     else
         set kanata_prev_commit (git -C ~/repos/kanata/ rev-parse HEAD)
-        set yazi_prev_commit (git -C ~/repos/yazi/ rev-parse HEAD)
         set helix_prev_commit (git -C ~/repos/helix-fork/ rev-parse upstream/HEAD)
 
         echo pulling changes...
         begin
             git -C ~/repos/kanata/ pull origin --rebase &>/dev/null &
-            git -C ~/repos/yazi/ pull origin --rebase &>/dev/null &
             git -C ~/repos/helix-fork/ fetch upstream &>/dev/null &
             wait git
         end
 
         if pushd ~/repos/kanata/ 2>/dev/null
             git log --pretty=nice -n (git rev-list --count $kanata_prev_commit..)
-            popd
-            printf "\033[0m"
-        end
-
-        if pushd ~/repos/yazi/ 2>/dev/null
-            git log --pretty=nice -n (git rev-list --count $yazi_prev_commit..)
             popd
             printf "\033[0m"
         end
@@ -90,16 +82,6 @@ function update -d "system update with just one command"
 
     : ===================================== YAZI =====================================
     string pad -Cc= -w$COLUMNS " YAZI "
-
-    if pushd ~/repos/yazi/ 2>/dev/null
-        env YAZI_GEN_COMPLETIONS=1 cargo install --locked --path yazi-fm/
-        cp yazi-boot/completions/yazi.fish ~/.config/fish/completions/yazi.fish
-
-        env YAZI_GEN_COMPLETIONS=1 cargo install --locked --path yazi-cli/
-        cp yazi-cli/completions/ya.fish ~/.config/fish/completions/ya.fish
-
-        popd
-    end
 
     set -q TERMUX_VERSION
     and ya pkg install --discard
