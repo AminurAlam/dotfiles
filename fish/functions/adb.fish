@@ -7,8 +7,6 @@ function adb -d "adb wrapper"
         command adb devices | rg -q '^[A-Z0-9]+\tdevice$'
         and command adb -d tcpip 5555
 
-        set ip (route -n | rg '^[0\.]+' | kt 2 | uniq)
-
         command adb devices | rg -q '^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}:5555'
         or adb connect (route -n | rg '^[0\.]+' | kt 2 | uniq)
 

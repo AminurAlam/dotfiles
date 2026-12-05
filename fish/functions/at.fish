@@ -28,7 +28,7 @@ function at -d "torrent download helper"
     aria2c --enable-rpc --rpc-save-upload-metadata=false --dir . --check-integrity \
         --rpc-listen-port $port --select-file $files -- $argv[1] &>/dev/null &
     sleep 0.5
-    set gid (call_aria_rpc $port tellActive | jq .result[0].gid)
+    set gid (rpc $port tellActive | jq .result[0].gid)
 
     [ "$gid" = null ] && return 3
     [ -z "$gid" ] && return 3
