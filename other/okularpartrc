@@ -6,6 +6,7 @@ ShowLeftPanel=false
 
 [PageView]
 BackgroundColor=0,0,0
+MouseMode=TextSelect
 ScrollOverlap=50
 UseCustomBackgroundColor=true
 
