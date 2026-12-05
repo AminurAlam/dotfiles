@@ -22,6 +22,7 @@ https://torrentfreak.com/feed < item-rule "title NOT LIKE '%IPTV%'"; item-limit 
 https://annas-archive.pk/blog/rss.xml
 https://astral.sh/blog/rss.xml "astral.sh"
 https://blog.google/security/rss/ "google security"
+https://pivot-to-ai.com/feed/
 https://aftermath.site/rss/
 https://pudding.cool/rss.xml
 # https://www.eff.org/rss/updates.xml "eff.org"
