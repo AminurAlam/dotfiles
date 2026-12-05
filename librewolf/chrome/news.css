@@ -2,6 +2,10 @@
   .blur {
     --tw-blur: blur(0px) !important;
   }
+
+  .kg-cta-centered.kg-cta-immersive.kg-cta-bg-grey.kg-cta-card.kg-card {
+    display: none !important;
+  }
 }
 
 @-moz-document domain("lwn.net") {
