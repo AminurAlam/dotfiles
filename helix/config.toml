@@ -45,7 +45,7 @@ H = ":noop %sh{foot -- git -c core.pager='delta --paging always' diff %{buffer_n
 #   ":insert-output sleep 0.01",
 #   ":o /tmp/hx-hunk.diff",
 # ]
-G = "goto_file_end"
+G = "@ge"
 M = "match_brackets"
 U = ":reset-diff-change"
 V = ["select_mode", "extend_to_line_bounds"]
