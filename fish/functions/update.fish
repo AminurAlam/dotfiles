@@ -41,11 +41,14 @@ function update -d "system update with just one command"
     : ==================================== MIRRORS ===================================
     string pad -Cc= -w$COLUMNS " MIRRORS "
 
-    not set -q TERMUX_VERSION && set repo (printf "%s\n" core extra | fzf)
-    and curl -s https://archlinux.org/mirrorlist/?country={BD,CN,IN,NP}"&protocol=http&protocol=https&ip_version=4&ip_version=6" \
-        | sed '/^##/d; s/^#//' \
-        | rankmirrors -n 10 -m 5 -r $repo - \
-        | sudo tee /etc/pacman.d/mirrorlist
+    if not set -q TERMUX_VERSION && not test -e /tmp/update_repo_prompt
+        set repo (printf "%s\n" core extra | fzf)
+        and curl -s https://archlinux.org/mirrorlist/?country={BD,CN,IN,NP}"&protocol=http&protocol=https&ip_version=4&ip_version=6" \
+            | sed '/^##/d; s/^#//' \
+            | rankmirrors -n 10 -m 5 -r $repo - \
+            | sudo tee /etc/pacman.d/mirrorlist
+        touch /tmp/update_repo_prompt
+    end
 
     : ==================================== PACMAN ====================================
     string pad -Cc= -w$COLUMNS " PACMAN "
