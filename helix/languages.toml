@@ -26,16 +26,16 @@ grammar = [
 ]
 
 # TODO: fix pdf export and preview
-[Language-server.tinymist.config]
+[language-server.tinymist.config]
 # :lsp-workspace-command tinymist.exportPdf "%sh{realpath %{buffer_name}}"
-exportPdf = "onSave"
+exportPdf = "onType"
 formatterMode = "typstyle"
 formatterPrintWidth = 85
 formatterProseWrap = true
 lint.enabled = true
 syntaxOnly = "disable"
-preview.background.enabled = true
-preview.background.args = ["--data-plane-host=127.0.0.1:23635", "--invert-colors=never", "--open"]
+# preview.background.enabled = true
+# preview.background.args = ["--data-plane-host=127.0.0.1:23635", "--invert-colors=never", "--open"]
 
 [language-server.rust-glancer]
 command = "rust-glancer"

@@ -8,6 +8,7 @@
 # TODO: ignore single char d/c
 # TODO: shebang like vim: ft=*
 # TODO: user snippets
+# TODO: mouse click snaps to closest line
 
 theme = "custom"
 editor.whitespace = { render = { tab = "all", newline = "all" } }
