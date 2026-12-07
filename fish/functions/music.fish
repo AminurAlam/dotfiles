@@ -46,11 +46,6 @@ function music -d "download and process music" -a url_or_archive password
 
     # tagging
     if [ (count **.flac) -gt 1 ]
-
-        for file in **.flac
-            curl -s 'https://lrclib.net/api/search?q=Ado+Shinka' -o lrc.json
-            LRCGET v0.2.0 (https://github.com/tranxuanthang/lrcget)
-        end
         kid3-cli -c "set picture ''" -c save **.flac
 
         echo 'running picard...'
@@ -69,6 +64,11 @@ function music -d "download and process music" -a url_or_archive password
             -c "fromtag '%{artist} - %{title}'" \
             -c save *.flac
     end
+
+    # for file in **.flac
+    #     curl -s 'https://lrclib.net/api/search?q=Ado+Shinka' -o lrc.json
+    #     LRCGET v0.2.0 (https://github.com/tranxuanthang/lrcget)
+    # end
 
     # TODO: lrc
     # set SYLT:'/path/to/lyrics.lrc' 'Lyrics Description'
