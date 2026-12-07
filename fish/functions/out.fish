@@ -24,8 +24,8 @@ function out -d "compile and run some code"
         case "*.typ"
             typst c $argv[1]
             set pdffile (path change-extension pdf "$argv[1]")
-            if not pgrep -fx --quiet "okular $pdffile"
-                open "$pdffile"
+            if not pgrep -fx --quiet "zathura $pdffile"
+                zathura "$pdffile"
             end
         case "*.py"
             uv run "$argv[1]"
