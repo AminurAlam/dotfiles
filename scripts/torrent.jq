@@ -19,27 +19,14 @@ def pad(str; count):
     end
 ;
 
-def fs_percent(comp; total; all):
+def fs_percent(comp; total):
     if (comp == total) then
-        pad((total | fs) + " \u001b[38;5;2m100%\u001b[0m"; 23)
+        pad((total | fs) + " \u001b[38;5;2m  \u001b[0m"; 22)
     else
-            pad(if all then total else comp end | fs; 5)
-            + " "
-            + pad(100 * (comp | tonumber) / (total | tonumber) | round | tostring; 3)
-            + "%"
-    end
-;
-
-def eta(comp; total; speed):
-    if comp == total then
-        ""
-    elif speed == "0" then
-        "  "
-    else
-        ((total|tonumber) - (comp|tonumber))
-        / (speed|tonumber)
-        | round 
-        | strftime("%H:%M:%S")
+        pad(comp | fs; 5)
+        + " "
+        + pad(100 * (comp | tonumber) / (total | tonumber) | round | tostring; 2)
+        + "%"
     end
 ;
 
@@ -54,7 +41,7 @@ def active_icon(status):
 ;
 
 def fmt_path(path):
-    "\u001b[0m " +
+    " " +
     if (path | [match("S\\d+E\\d+(v\\d+)?")] | any) then
         (path | match("S\\d+E\\d+(v\\d+)?") | .string)
     elif (path | [match(" v\\d+ ")] | any) then
@@ -67,26 +54,38 @@ def fmt_path(path):
 ;
 
 .result |
+"─" * $width,
 (active_icon( .status) + (.dir | gsub("^/home/fisher"; "~")) + "/" + .bittorrent.info.name),
-("DL: "
-    + pad(.downloadSpeed | fs; 5) + "B/s "
-    + fs_percent(.completedLength; .totalLength; true) + " "
-    + eta(.completedLength; .totalLength; .downloadSpeed)),
-("UP: "
-    + pad(.uploadSpeed | fs; 5) + "B/s "
-    + pad(.uploadLength | fs; 5) + " "),
-"=" * $width,
+(
+    " 󰇚 "
+    + pad((.totalLength | fs); 5) + " "
+    + if (.completedLength == .totalLength) then
+        "\u001b[38;5;2m  \u001b[0m"
+    else
+            pad(100 * (.completedLength | tonumber) / (.totalLength | tonumber) | round | tostring; 2)
+            + "%"
+            + pad(.downloadSpeed | fs; 5) + "B/s "
+            + if .downloadSpeed == "0" then
+                "       "
+            else
+                ((.totalLength|tonumber) - (.completedLength|tonumber))
+                / (.downloadSpeed|tonumber)
+                | round
+                | strftime("%H:%M:%S")
+            end
+    end
+),
+"─" * $width,
 (
     .files[]
     | select(.selected == "true")
-    | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;4m" + pad(.index; 2) + fmt_path(.path)
+    | "\u001b[38;5;4m" + pad(.index; 2) + "\u001b[0m " + fs_percent(.completedLength; .length) + fmt_path(.path)
 ),
 (
     .files[]
     | select(.selected == "false")
-    | fs_percent(.completedLength; .length; false)
-    + " \u001b[38;5;1m" + pad(.index; 2) + fmt_path(.path)
+    | "\u001b[38;5;1m" + pad(.index; 2) + "\u001b[0m " + fs_percent(.completedLength; .length) + fmt_path(.path)
 ),
-(if .errorMessage then .errorMessage else "" end),
-"q: quit | space: pause/resume"
+"─" * $width,
+(if .errorMessage then .errorMessage else empty end),
+"[" + $port + "] q: quit │ space: pause/resume"
