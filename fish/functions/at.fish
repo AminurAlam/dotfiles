@@ -33,11 +33,14 @@ function at -d "torrent download helper"
     [ "$gid" = null ] && return 3
     [ -z "$gid" ] && return 3
 
+    printf '\e[?25l'
     while :
         printf '\e[?2026h'
         clear
+        # TODO: pass extra config as --argjson config $config
         rpc $port tellStatus $gid \
-            | jq -rf --argjson width $COLUMNS ~/repos/dotfiles/scripts/torrent.jq || break
+            | jq -rf --argjson width $COLUMNS --arg port $port \
+            ~/repos/dotfiles/scripts/torrent.jq || break
         # printf "gid: $gid | port: $port\n"
         printf '\e[?2026l'
         switch (timeout --foreground 1 fish -c fish_key_reader 2>/dev/null | rg -r '$1' "bind (.*) 'do something'")
@@ -52,6 +55,8 @@ function at -d "torrent download helper"
                 end
                 rpc $port $new_state $gid
 
+            case o # TODO: open download dir
+                # rpc $port tellStatus $gid | jq '.result'
             case f # TODO: pick files and change settings
                 # set -f files (aria2c $argv[1] -S | rg '\d+\|' | sed -E 's#\|.*/# #' | fzf --multi | kt 1 | string join ,)
                 # aria2.changeGlobalOption([secret], options)
@@ -62,6 +67,6 @@ function at -d "torrent download helper"
         # timeout 1 fish -c fish_key_reader 2>/dev/null | rg -q "bind q 'do something'"
         # and break
     end
-    printf '\e[?2026l'
+    printf '\e[?2026l\e[?25h'
     rpc $port shutdown
 end
