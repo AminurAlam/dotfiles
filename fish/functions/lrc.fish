@@ -25,7 +25,7 @@ function lrc -d "download lrc files form links in json"
         if not [ -e "cache/$path.json" ] \
                 || rg -q '^error code: ' "cache/$path.json" \
                 || jq -e .error "cache/$path.json" >/dev/null
-            curl -s -A 'Morphe/9.30.53' -o "cache/$path.json" $url
+            curl -s -o "cache/$path.json" $url
             sleep 3
         end
 
