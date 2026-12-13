@@ -161,8 +161,14 @@
         },
         "CustomRPC": {
             "enabled": false,
-            "type": 0,
-            "timestampMode": 0
+            "profiles": [
+                {
+                    "type": 0,
+                    "timestampMode": 0,
+                    "id": "default",
+                    "label": "Default"
+                }
+            ]
         },
         "CustomIdle": {
             "enabled": false
@@ -788,6 +794,9 @@
         },
         "NoticesAPI": {
             "enabled": true
+        },
+        "BetterYouTubeEmbeds": {
+            "enabled": true
         }
     },
     "notifications": {
@@ -800,7 +809,7 @@
         "authenticated": true,
         "url": "https://api.vencord.dev/",
         "settingsSync": true,
-        "settingsSyncVersion": 1794114629783
+        "settingsSyncVersion": 1796794028802
     },
     "eagerPatches": false,
     "uiElements": {
@@ -808,5 +817,6 @@
         "messagePopoverButtons": {}
     },
     "windowsMaterial": "none",
-    "nativeTitleBar": true
+    "nativeTitleBar": true,
+    "disableBackgroundOptimization": true
 }
