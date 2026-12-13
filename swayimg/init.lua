@@ -10,6 +10,7 @@ do -- General config
   swayimg.enable_overlay = true
   swayimg.enable_exif_orientation = true
   swayimg.dnd_button = 'MouseRight'
+  swayimg.format_conf = { video = { enable = false } }
 end
 
 do -- Image list configuration
@@ -106,18 +107,18 @@ do -- Key bindings / viewer
   vmap({ 'Ctrl+KP_Subtract', 'KP_Subtract', 'Shift+underscore', 'minus' }, function() zoom(-10) end)
   -- TODO: mov or change img based on zoom and gallery items
   vmap('h', function() mov(10, 0) end)
-  vmap('j', function() mov(0, -10) end)
-  vmap('k', function() mov(0, 10) end)
+  -- vmap('j', function() mov(0, -10) end)
+  -- vmap('k', function() mov(0, 10) end)
   vmap('l', function() mov(-10, 0) end)
-  vmap('Shift+j', function() swayimg.viewer.open('next') end)
-  vmap('Shift+k', function() swayimg.viewer.open('prev') end)
+  vmap('j', function() swayimg.viewer.open('next') end)
+  vmap('k', function() swayimg.viewer.open('prev') end)
   vmap('r', swayimg.viewer.reset)
   vmap('Escape', function() swayimg.mode = 'gallery' end)
   vmap('y', function() os.execute(string.format('wl-copy %q', swayimg.viewer.get_image().path)) end)
-  -- vmap(
-  --   'd',
-  --   function() os.execute(string.format('trash-put %q', swayimg.viewer.get_image().path)) end
-  -- )
+  vmap(
+    'd',
+    function() os.execute(string.format('trash-put %q', swayimg.viewer.get_image().path)) end
+  )
 end
 
 do -- Key bindings / gallery
