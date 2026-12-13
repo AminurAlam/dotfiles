@@ -2,6 +2,7 @@ binds {
     // KEEB
     Mod+Q repeat=false { close-window; }
     Mod+W repeat=false { spawn "ctl" "launcher"; }
+    Mod+T repeat=false { toggle-column-tabbed-display; }
     Mod+Y repeat=false { spawn "footclient" "-e" "fish" "-C" "y (zoxide query -i)"; }
     // Mod+U repeat=false { close-window; }
     // Mod+I repeat=false { spawn "fuzzel"; }

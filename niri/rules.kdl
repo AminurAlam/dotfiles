@@ -60,7 +60,7 @@ window-rule { // * =>
 
 window-rule { // unfocused => opacity
     match is-focused=false
-    exclude app-id="^mpv$"
+    exclude app-id="^(mpv|swayimg)$"
     exclude app-id="librewolf" title="Picture-in-Picture" is-floating=true
 
     opacity 0.9

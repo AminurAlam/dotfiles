@@ -118,6 +118,18 @@ layout {
         offset x=0 y=5
         color "#0007"
     }
+
+    tab-indicator {
+        place-within-column
+        width 8
+        position "left"
+        gaps-between-tabs 10
+        length total-proportion=1.0
+        corner-radius 100
+        active-color "#9ece6a"
+        // inactive-color "#f7768e"
+        // urgent-color
+    }
 }
 
 animations {

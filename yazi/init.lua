@@ -70,10 +70,11 @@ require('spot'):setup({
 
 require('mime-ext.local'):setup({
   with_exts = {
+    kdl = 'text/plain',
     mmd = 'text/plain',
     scm = 'text/plain',
-    srt = 'text/plain',
     sql = 'text/plain',
+    srt = 'text/plain',
     tex = 'text/plain',
     xml = 'text/plain',
   },
