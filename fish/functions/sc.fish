@@ -12,20 +12,18 @@ function sc -d "scrcpy wrapper"
                 and adb connect localhost
                 and adb init
             end
-            [ -n "$argv[2]" ] && set id "$argv[2]" || set id id=0
-            [ -n "$argv[3]" ] && set size "$argv[3]" || set size size=1920x1440
-            [ -n "$argv[4]" ] && set fps "$argv[4]" || set fps fps=30
-            [ -n "$argv[5]" ] && set time "$argv[5]" || set time 600
 
             printf '\e[?25l'
             scrcpy --no-audio-playback --no-window \
                 --no-audio --video-source=camera -b 30M \
-                --time-limit=$time \
-                --camera-{$id,$size,$fps} \
-                --record=(date +%s).mp4 2>/dev/null | pv -tX
+                --time-limit=600 \
+                --camera-id=([ -n "$argv[2]" ] && echo "$argv[2]" || echo 0) \
+                --camera-size=1920x1440 \
+                --camera-fps=30 \
+                --record=(date --iso)_(date +%H-%M-%S).mp4 2>/dev/null | pv -tX
             printf '\e[?25h'
             command -vq termux-vibrate
-            and { termux-vibrate -fd 70 & sleep 0.15 && termux-vibrate -fd 70 }
+            and termux-vibrate -fd 120
 
         case v4l
             sudo modprobe v4l2loopback
