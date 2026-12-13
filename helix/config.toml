@@ -33,7 +33,7 @@ editor.whitespace = { render = { tab = "all", newline = "all" } }
 "C-r" = ":config-reload"
 "C-v" = "copy_selection_on_next_line"
 "C-ret" = "@miW"
-# "esc" = ["collapse_selection", "keep_primary_selection"]
+"esc" = ["collapse_selection", "keep_primary_selection"]
 "ret" = "@miw*"
 "S-ret" = "@miW"
 # main
@@ -94,7 +94,7 @@ x = "@<C-s>glT[;cx<esc><C-o>"
 [keys.normal.space]
 F = "file_picker_in_current_buffer_directory"
 # TODO: use a bacon job for typst instead
-e = [":w", ":sh out %{file_path_absolute}"]
+e = [":w", ":sh out '%{file_path_absolute}'"]
 g = "global_search"
 h = "command_palette"
 w = ":w"
@@ -106,3 +106,6 @@ w = ":w"
 "C-k" = ":buffer-previous"
 "C-left" = "move_prev_word_start"
 "C-right" = "move_next_word_start"
+
+[keys.select]
+"esc" = "normal_mode"
