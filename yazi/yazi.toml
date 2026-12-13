@@ -22,7 +22,7 @@ rules = [
   },
   # multimedia
   { url = "*.{ass,srt,ssa,sup,vtt}", use = ["add-sub", "edit", "common"] },
-  { mime = "application/pdf", use = ["okular", "common"] },
+  { mime = "application/pdf", use = ["zathura", "okular", "common"] },
   { mime = "application/bittorrent", use = ["torrent", "open", "common"] },
   { mime = "audio/mpegurl", use = ["edit", "common"] },
   { mime = "image/svg+xml", use = ["swayimg", "inkscape", "edit", "common"] },

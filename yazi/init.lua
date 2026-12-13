@@ -38,10 +38,6 @@ require('preview-font'):setup({
   urls = {},
 })
 
-require('preview-imgdir'):setup({
-  urls = { '/home/fisher/pic/{.lewdp,Camera,Komikku,covers,desu,ss,wp}/' },
-})
-
 if os.getenv('YAZI_LOG') == 'debug' then
   if ya.iter then
     for f in rt.plugin.previewers:match() do
