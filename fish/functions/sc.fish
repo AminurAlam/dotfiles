@@ -7,12 +7,6 @@ function sc -d "scrcpy wrapper"
         case 5g
             scrcpy --crop=160:124:745:20 --no-audio -b 2M --window-title 5g
         case cam
-            if [ (count (adb devices)) -lt 3 ]
-                set -q TERMUX_VERSION
-                and adb connect localhost
-                and adb init
-            end
-
             printf '\e[?25l'
             scrcpy --no-audio-playback --no-window \
                 --no-audio --video-source=camera -b 30M \
@@ -24,7 +18,6 @@ function sc -d "scrcpy wrapper"
             printf '\e[?25h'
             command -vq termux-vibrate
             and termux-vibrate -fd 120
-
         case v4l
             sudo modprobe v4l2loopback
             scrcpy -e --video-source camera --camera-id 0 --camera-ar sensor --v4l2-sink /dev/video2 -N

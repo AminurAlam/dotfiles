@@ -3,7 +3,7 @@ function adb -d "adb wrapper"
     set -fx ANDROID_USER_HOME "$XDG_DATA_HOME"/.android
     set -fx HOME "$XDG_DATA_HOME"
 
-    if [ "$argv[1]" = init ]
+    if [ "$argv[1]" = init ] && ! set -q TERMUX_VERSION
         command adb devices | rg -q '^[A-Z0-9]+\tdevice$'
         and command adb -d tcpip 5555
 
@@ -18,9 +18,14 @@ function adb -d "adb wrapper"
         command adb -e shell settings put secure multi_audio_focus_enabled 0
         command adb -e shell settings put secure sysui_quick_bar_collapsed_row 3
         command adb -e shell settings put system adjust_media_volume_only 1
+    else if [ "$argv[1]" = init ] && set -q TERMUX_VERSION
+        [ (count (adb devices)) -lt 3 ]
+        and adb connect localhost
     else if [ "$argv[1]" = list ]
         command adb devices
     else
         command adb $argv
     end
+
+    rmdir $OG_HOME/.android &>/dev/null
 end
