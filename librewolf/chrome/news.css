@@ -3,7 +3,12 @@
     --tw-blur: blur(0px) !important;
   }
 
-  .kg-cta-centered.kg-cta-immersive.kg-cta-bg-grey.kg-cta-card.kg-card {
+  header,
+  .kg-cta-centered.kg-cta-immersive.kg-cta-bg-grey.kg-cta-card.kg-card,
+  figure.kg-bookmark-card,
+  footer,
+  aside.gh-post-upgrade-cta,
+  article::after {
     display: none !important;
   }
 }
