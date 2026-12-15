@@ -187,14 +187,16 @@ switch $argv[1]
 
     case wp # <filepath>            set wallpaper
         if [ -e "$argv[2]" ]
-            killall swaybg
             if [ (math (mediainfo --Output=JSON --Output="Image;%Width% + %Height%" $argv[2])) -le 3000 ]
                 swaybg -m tile -i $argv[2] & disown
             else
                 swaybg -m fill -i $argv[2] & disown
             end
+        else
+            swaybg -m fill -i (shuf -e pic/wp/desktop/* | head -n1) & disown
         end
-
+        niri msg action do-screen-transition -d 200
+        killall swaybg -o 10s
     case opacity # 0-255            set terminal opacity
         printf "\033]11;rgba:24/28/3b/$(math --base 16 $argv[2] | string replace 0x '')\007"
 

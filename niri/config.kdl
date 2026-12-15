@@ -3,7 +3,7 @@
 include "rules.kdl"
 include "binds.kdl"
 
-spawn-at-startup "swaybg" "-m" "fill" "-i" "pic/wp/126278795_p0.jpg"
+spawn-at-startup "ctl" "wp"
 spawn-at-startup "swayidle" "-w"
 spawn-at-startup "rmdir" "-p" ".cache/fish"
 spawn-at-startup "fcitx5"
