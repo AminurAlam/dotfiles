@@ -1,4 +1,5 @@
 function clean -d "cleanup storage space"
+    # TODO: clean /tmp
     command df -h | awk '/fuse|home/{print $3"/"$2,$5,$4}'
 
     # remove deleted directories from zoxide
