@@ -21,7 +21,7 @@ require('colorizer').setup {
   },
 }
 
-vim.keymap.set('n', '<leader>co', '<cmd>ColorizerToggle<cr>')
+-- vim.keymap.set('n', '<leader>co', '<cmd>ColorizerToggle<cr>')
 
 require('tokyonight').setup {
   style = 'storm',

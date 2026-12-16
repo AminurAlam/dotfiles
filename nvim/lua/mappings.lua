@@ -29,14 +29,14 @@ nmap('<del>', '"_x')
 nmap('y<esc>', function() end)
 nmap('cn', '*``"_cgn') -- https://www.kevinli.co/posts/2017-01-19-multiple-cursors-in-500-bytes-of-vimscript/
 nmap('<bs>', 'X')
-nmap('<cr>', 'viw')
+nmap('<cr>', 'viw*``')
 nmap('r', '<cmd>silent redo<cr>')
 
 -- write & quit
 nmap('<leader>w', '<cmd>silent w <bar> redraw <cr>')
 nmap('q', "<cmd>if len(getbufinfo({'buflisted': 1})) == 1|q|else|bd|endif<cr>")
 nmap('<c-q>', 'q')
-nmap('Q', 'Qj')
+nmap('<C-v>', 'Qjq=')
 
 -- indent & fold
 nmap('=', '==')
@@ -62,6 +62,7 @@ end)
 
 -- other
 nmap('<leader>t', '<cmd>split | term<cr><cmd>startinsert<cr>')
+nmap('<leader>c', 'gcc')
 vmap('.', ':norm .<cr>')
 nmap(';', '@:')
 nmap('<esc>', '<cmd>nohlsearch<cr><esc>')

@@ -2,7 +2,7 @@ local sel = require('vim.treesitter._select')
 vim.keymap.set({ 'x' }, '<c-k>', sel.select_grow_prev)
 vim.keymap.set({ 'x' }, '<c-j>', sel.select_grow_next)
 
-vim.keymap.set({ 'x', 'o' }, 'n', function()
+vim.keymap.set({ 'n' }, '<C-n>', function()
   if vim.treesitter.get_parser(nil, nil, { error = false }) then
     require 'vim.treesitter._select'.select_parent(vim.v.count1)
   else
@@ -10,7 +10,7 @@ vim.keymap.set({ 'x', 'o' }, 'n', function()
   end
 end)
 
-vim.keymap.set({ 'x', 'o' }, 'N', function()
+vim.keymap.set({ 'n' }, '<C-n>', function()
   if vim.treesitter.get_parser(nil, nil, { error = false }) then
     require 'vim.treesitter._select'.select_child(vim.v.count1)
   else
