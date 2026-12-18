@@ -28,4 +28,5 @@ function sc -d "scrcpy wrapper"
             # and scrcpy -eS -b 15M --max-fps 30 & disown
             # or scrcpy -eS -b 15M --max-fps 30 --new-display=960x1045/200 --no-vd-destroy-content --no-vd-system-decorations --start-app "$app" & disown
     end
+    rmdir $HOME/.android &>/dev/null
 end
