@@ -19,6 +19,7 @@ do -- [=[ shorter header cwd or tabs
       dir = ya.readable_path(tostring(self._current.cwd))
     end
 
+    -- TODO: change next version
     return ui.Span(ui.truncate(dir, { max = max, rtl = true })):style(th.mgr.cwd)
   end
 

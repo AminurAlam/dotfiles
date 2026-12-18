@@ -13,6 +13,10 @@ if rt.args.chooser_file then
   end)
 end
 
+ps.sub('cd', function()
+  io.stderr:write('\27]7;file://archlinux/' .. cx.active.current.cwd.path .. '\27\\')
+end)
+
 -- [[ previewers ]]
 
 require('preview-audio'):setup()
