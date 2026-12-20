@@ -18,14 +18,13 @@ language = [
 ]
 
 grammar = [
-  { name = "handlebars", source.path = "/home/fisher/repos/tree-sitter/tree-sitter-handlebars" },
-  { name = "kanata", source.path = "/home/fisher/repos/tree-sitter/kanata" },
-  { name = "luadoc", source.path = "/home/fisher/repos/tree-sitter/tree-sitter-luadoc" },
-  { name = "newsraft", source.path = "/home/fisher/repos/tree-sitter/newsraft" },
-  { name = "zathurarc", source.path = "/home/fisher/repos/tree-sitter/zathurarc" },
+  { name = "handlebars", source.path = "repos/tree-sitter/tree-sitter-handlebars" },
+  { name = "kanata", source.path = "repos/tree-sitter/kanata" },
+  { name = "luadoc", source.path = "repos/tree-sitter/tree-sitter-luadoc" },
+  { name = "newsraft", source.path = "repos/tree-sitter/newsraft" },
+  { name = "zathurarc", source.path = "repos/tree-sitter/zathurarc" },
 ]
 
-# TODO: fix pdf export and preview
 [language-server.tinymist.config]
 # :lsp-workspace-command tinymist.exportPdf "%sh{realpath %{buffer_name}}"
 exportPdf = "onType"

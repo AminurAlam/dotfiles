@@ -9,7 +9,7 @@ function update -d "system update with just one command"
     end
 
     if set -q TERMUX_VERSION
-        for repo in dotfiles kt helix-fork yazi-plugins
+        for repo in dotfiles kt helix-fork yazi-plugins # tree-sitter/{kanata,newsraft,tree-sitter-handlebars,zathurarc}
             pushd ~/repos/$repo/ 2>/dev/null
             and { git pull origin --rebase; popd }
         end
@@ -96,6 +96,9 @@ function update -d "system update with just one command"
 
     pushd ~/repos/helix-fork/
     cargo install --locked --path helix-term
+    popd
+
+    pushd ~
     { hx -g fetch; hx -g build } | rg -v '(Fetch|Build)ing grammars '
     popd
 
