@@ -24,7 +24,7 @@
       "bold": true,
       "color": 26
     },
-    "keyword": 56,
+    "keyword": "#9d7cd8",
     "module": 136,
     "number": {
       "bold": true,
@@ -41,12 +41,12 @@
     },
     "punctuation": 239,
     "punctuation.bracket": 239,
-    "punctuation.delimiter": 239,
-    "punctuation.special": 239,
+    "punctuation.delimiter": "#89ddff",
+    "punctuation.special": "#89ddff",
     "string": 28,
     "string.special": 30,
     "tag": 18,
-    "type": 23,
+    "type": "#9d7cd8",
     "type.builtin": {
       "bold": true,
       "color": 23
@@ -57,8 +57,40 @@
       "color": 252
     },
     "variable.parameter": {
-      "color": 252,
+      "color": "#e0af68"
+    },
+    "markup.bold": {
+      "bold": true
+    },
+    "markup.heading": {
+      "color": "#7aa2f7",
+      "bold": true
+    },
+    "markup.italic": {
+      "italic": true
+    },
+    "markup.link": {
+      "color": "#7aa2f7",
       "underline": true
+    },
+    "markup.link.label": {
+      "color": "#1abc9c"
+    },
+    "markup.link.text": {
+      "color": "#1abc9c"
+    },
+    "markup.link.url": {
+      "underline": true
+    },
+    "markup.list": {
+      "color": "#ff9e64",
+      "bold": true
+    },
+    "markup.normal.completion": {
+      "color": "#565f89"
+    },
+    "markup.raw": {
+      "color": "#1abc9c"
     }
   }
 }
