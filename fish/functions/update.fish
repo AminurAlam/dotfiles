@@ -78,8 +78,8 @@ function update -d "system update with just one command"
     cat $XDG_STATE_HOME/nvim/logs/nvim-pack.log \
         | rg '^(##|>) ' \
         | string replace -r -- '^## (.*)$' "$(set_color blue)## \$1$(set_color normal)" \
-        | string replace -r -- '^> (.*) │ (fix|feat|docs|bot|ci)\((.*)(\)!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")($(set_color bryellow)\$3$(set_color "#89ddff")\$4 $(set_color normal)\$5" \
-        | string replace -r -- '^> (.*) │ (fix|feat|docs|bot|ci)(!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")\$3 $(set_color normal)\$4" \
+        | string replace -r -- '^> (.*) │ (bot|chore|ci|docs|feat|fix)\((.*)(\)!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")($(set_color bryellow)\$3$(set_color "#89ddff")\$4 $(set_color normal)\$5" \
+        | string replace -r -- '^> (.*) │ (bot|chore|ci|docs|feat|fix)(!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")\$3 $(set_color normal)\$4" \
         | string replace -r -- '^> (.*) │ (.*)$' "> $(set_color yellow)\$1 $(set_color normal)\$2"
 
     : ===================================== CARGO ====================================
