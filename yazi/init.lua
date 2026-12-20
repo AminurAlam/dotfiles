@@ -11,11 +11,15 @@ if rt.args.chooser_file then
       ps.unsub('hover')
     end
   end)
+else
+  require('session'):setup { sync_yanked = true }
 end
 
-ps.sub('cd', function()
-  io.stderr:write('\27]7;file://archlinux/' .. cx.active.current.cwd.path .. '\27\\')
-end)
+if ya.target_os() ~= 'android' then
+  ps.sub('cd', function()
+    io.stderr:write('\27]7;file://archlinux/' .. cx.active.current.cwd.path .. '\27\\')
+  end)
+end
 
 -- [[ previewers ]]
 
@@ -61,7 +65,6 @@ require('git'):setup()
 require('nextension'):setup()
 require('max-pane'):setup({ 's', 't' })
 require('zoxide'):setup({ update_db = false })
-require('session'):setup({ sync_yanked = true })
 
 require('spot'):setup({
   metadata_section = { hash_filesize_limit = 200, relative_time = true },
@@ -77,6 +80,7 @@ require('mime-ext.local'):setup({
     srt = 'text/plain',
     tex = 'text/plain',
     xml = 'text/plain',
+    kra = 'image/kra',
   },
   fallback_file1 = true,
 })
