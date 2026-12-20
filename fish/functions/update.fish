@@ -60,11 +60,27 @@ function update -d "system update with just one command"
     : ===================================== NVIM =====================================
     string pad -Cc= -w$COLUMNS " NVIM "
 
+    truncate -s0 $XDG_STATE_HOME/nvim/logs/nvim-pack.log
+
     [ "$USER" = fisher ]
-    and nvim --headless +'lua vim.pack.update(nil, {force = true})' +'sleep 3' +q
-    or nvim --headless +'lua vim.pack.update(nil, {force = true, target = "lockfile"})' +'sleep 3' +q
-    # nvim +'require("nvim-treesitter").update():wait(300000)' +q
+    and set nvim_ups 'lua vim.pack.update(nil, {force = true})'
+    or set nvim_ups 'lua vim.pack.update(nil, {force = true, target = "lockfile"})'
+    nvim --headless +$nvim_ups +q
     echo
+
+    # echo "## hello
+    # > f06404ea │ feat(ziggy)!: update parsers and queries
+    # > f06404ea │ feat(ziggy): update parsers and queries
+    # > 3fe6675b │ feat!: update parser and queries
+    # > 3fe6675b │ feat: update parser and queries
+    # > 4a000fbe │ update parser and queries"
+
+    cat $XDG_STATE_HOME/nvim/logs/nvim-pack.log \
+        | rg '^(##|>) ' \
+        | string replace -r -- '^## (.*)$' "$(set_color blue)## \$1$(set_color normal)" \
+        | string replace -r -- '^> (.*) │ (fix|feat|docs|bot|ci)\((.*)(\)!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")($(set_color bryellow)\$3$(set_color "#89ddff")\$4 $(set_color normal)\$5" \
+        | string replace -r -- '^> (.*) │ (fix|feat|docs|bot|ci)(!?:) (.*)$' "> $(set_color yellow)\$1 $(set_color magenta)\$2$(set_color "#89ddff")\$3 $(set_color normal)\$4" \
+        | string replace -r -- '^> (.*) │ (.*)$' "> $(set_color yellow)\$1 $(set_color normal)\$2"
 
     : ===================================== CARGO ====================================
     string pad -Cc= -w$COLUMNS " CARGO "
@@ -101,7 +117,9 @@ function update -d "system update with just one command"
     : =================================== MANPAGES ===================================
     string pad -Cc= -w$COLUMNS " MANPAGES "
 
-    MANPATH=(man -w) sudo makewhatis -D 2>| pv -ls(man -k . | count) >/dev/null
+    set -q TERMUX_VERSION
+    and MANPATH=(man -w) makewhatis -D 2>| pv -ls(man -k . | count) >/dev/null
+    or MANPATH=(man -w) sudo makewhatis -D 2>| pv -ls(man -k . | count) >/dev/null
     MANPATH=(man -w) fish_update_completions
 
     : ===================================== BIOME ====================================
