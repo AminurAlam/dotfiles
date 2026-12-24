@@ -22,7 +22,11 @@ function out -d "compile and run some code"
             open (path change-extension pdf "$argv[1]")
             latexmk -c
         case "*.typ"
-            typst c $argv[1]
+            if [ (path dirname $argv[1]) = /home/fisher/repos/dev-random/typst/archive ]
+                typst c --root .. $argv[1]
+            else
+                typst c $argv[1]
+            end
             set pdffile (path change-extension pdf "$argv[1]")
             if not pgrep -fx --quiet "zathura $pdffile"
                 zathura "$pdffile"
