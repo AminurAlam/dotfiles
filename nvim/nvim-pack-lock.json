@@ -33,7 +33,7 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "rev": "cfd7088c943132deed5676f2f41721d2f63b40f7",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "tokyonight.nvim": {

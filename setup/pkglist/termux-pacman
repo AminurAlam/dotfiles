@@ -71,7 +71,7 @@ neovim
 net-tools
 newsraft
 openssh
-openssl
+openssl3
 pacman
 pandoc
 patch
@@ -107,7 +107,6 @@ termux-exec
 termux-keyring
 termux-licenses
 termux-tools
-tmux
 typst
 unzip
 util-linux
