@@ -11,14 +11,25 @@ function Emph(el)
   return el.content
 end
 
--- remove <...>
-function Header(el)
-  el.attr = pandoc.Attr()
-  return el
-end
-
 if FORMAT:match 'typst' then
+  -- remove <...>
+  function Header(el)
+    -- el.content[1]:gsub('%s[0-9]+%.%s', '')
+    el.content:insert('\n\n')
+    el.attr = pandoc.Attr()
+    if el.level > 2 then
+      el.level = 2
+    end
+    -- print(el.content)
+    return el
+    -- return pandoc.RawBlock('typst', pandoc.write(pandoc.Pandoc({ el }), 'typst') .. '\n')
+  end
+
   function Table(el)
+    el.colspecs = el.colspecs:map(function()
+      return pandoc.List { pandoc.AlignDefault }
+    end)
+
     if #el.head.rows == 0 then
       return nil
     end
@@ -41,10 +52,9 @@ if FORMAT:match 'typst' then
     -- Render the single table element to a Typst string
     local typst_code = pandoc.write(pandoc.Pandoc({ el }), 'typst')
 
-    typst_code = typst_code:gsub('^#figure%(%s*align%(.*%)%[%s*', '') -- #figure(align(...))
-    typst_code = typst_code:gsub('%s*align: %([^)]*%),', '') -- align: (auto, ...),
-    typst_code = typst_code:gsub('%s*,?%s*kind:%s*table%s*%)%s*$', ')')
-    typst_code = typst_code:gsub('%s*%]%)%s*$', '')
+    typst_code = typst_code:gsub('^#figure%(\n%s+align%(.*%)%[%s*', '') -- #figure(align(...))
+    typst_code = typst_code:gsub('%s+align: %([^)]*%),', '') -- align: (auto, ...),
+    typst_code = typst_code:gsub('%s+%)%]\n%s+,?%s*kind:%s*table%s*%)%s*$', '\n)')
 
     return pandoc.RawBlock('typst', typst_code)
   end
